@@ -30,12 +30,47 @@
         5
       ],
       "acceptance": {
+        "0": "Camera and live contact visibility tests passed.",
         "1": "Reviewed normal zoom and low preset captures on the target Windows laptop.",
         "2": "Inspected fullscreen 1920×1080 world and native overlay."
       },
+      "limitations": []
+    },
+    "P2": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Tested single and group commands, routes around buildings and formation movement.",
+        "1": "Tested empty magazines, limited resupply and losing a live contact.",
+        "2": "Objective, withdrawal and repeated restart checks passed."
+      },
       "limitations": [
-        "Hidden test actor excluded from rendering and picking. Live combat visibility awaits P2.",
-        "Preview supports inspection only. No unit orders or combat."
+        "Flat exercise area only. Crowded routes may need a new order."
+      ]
+    },
+    "P3": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Restored the same wounded survivor after disk reload and checked that deceased personnel stayed inactive.",
+        "1": "Generated unique volunteer IDs and a low-grade engineer with high specialty skill.",
+        "2": "Deployed the captain as a unit, verified succession after a fatal result and continued recovery."
+      },
+      "limitations": [
+        "Automatic home checkpoint only. Active encounters cannot resume.",
+        "Treatment times and casualty rates remain provisional."
       ]
     }
   },
@@ -43,6 +78,84 @@
     "Windows export awaits matching engine templates."
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.F",
+      "summary": "Tested roster persistence and invalid data rejection."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.E",
+      "summary": "Verified casualty records and command succession."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.D",
+      "summary": "Tested stabilization, extraction and timed treatment."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.C",
+      "summary": "Connected selected personnel to the exercise map."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.B",
+      "summary": "Added identity editing, traits, grades and dossiers."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P3.A",
+      "summary": "Created nine founding personnel with stable IDs."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.G",
+      "summary": "Ran exercises with 10, 20 and 30 participants."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.F",
+      "summary": "Added militia patrol and withdrawal."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.E",
+      "summary": "Checked contact loss and standing orders."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.D",
+      "summary": "Tested finite magazines and resupply."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.C",
+      "summary": "Added bounded routes and formation slots."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.B",
+      "summary": "Connected selection, control groups and orders."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P2.A",
+      "summary": "Added a fixed-step exercise clock."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
