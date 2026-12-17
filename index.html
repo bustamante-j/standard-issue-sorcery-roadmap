@@ -35,6 +35,14 @@
 .install-dialog ol{padding-left:23px;margin:12px 0}.install-dialog li{padding:4px 0}
 .install-dialog h2{margin-bottom:10px}.install-dialog .close-row{display:flex;justify-content:flex-end}
 @media(max-width:680px){.topline{align-items:flex-start;flex-wrap:wrap;gap:8px}.topline .right{flex-wrap:wrap}.topline .tag{width:100%}.app-state{display:none}}
+#progressSource{margin-top:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+#sourceLabel{flex:1 1 200px;color:var(--sage)}
+#updates{margin-top:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#updates summary{cursor:pointer}
+#releaseNotes p,#releaseNotes ul{margin:10px 0}
+#releaseNotes ul,.notice ul{padding-left:18px}
+.check input:disabled{opacity:1;cursor:default}
+.check .evidence{display:block;text-decoration:none;color:var(--sage)}
 </style>
 </head>
 <body>
@@ -48,7 +56,7 @@
     <div class="meter" aria-hidden="true"><i id="sideMeter"></i></div>
     <small id="sideCount">0 / 0 checks</small>
     <div class="side-actions"><button id="exportProgress" title="Download a portable progress backup">Export progress</button><button id="importProgress" title="Load a previously exported progress file">Import progress</button><button id="resetProgress" class="wide">Reset progress</button></div>
-    <small id="storageStatus">Progress is stored on this device.</small>
+    <small id="storageStatus">Backups and reset apply only to your personal checklist.</small>
   </div>
 </aside>
 <main class="main">
@@ -56,13 +64,15 @@
   <header class="hero">
     <div class="hero-top"><div><div class="eyebrow">Industrial military fantasy · Single-player RTS</div><h1>Standard Issue <span class="cyan">Sorcery</span></h1><p>From nine stranded soldiers to an independent military power. Build the first playable island, then expand the systems and world at your own pace.</p></div><span class="pill">OFFLINE PROJECT</span></div>
     <div class="metrics" id="metrics"></div>
+    <div id="progressSource"><span role="status" id="sourceLabel"></span><button id="switchSource">Personal checklist</button></div>
+    <details id="updates" hidden><summary>Changelog and known issues</summary><div id="releaseNotes"></div></details>
   </header>
   <nav class="tabbar" aria-label="Roadmap views" id="tabs"></nav>
   <div id="content"></div>
 </main>
 </div>
 <input type="file" id="progressFile" accept=".json,application/json" class="sr-only">
-<dialog id="backupDialog" style="max-width:min(400px,90vw);border:1px solid #536653;border-radius:8px;background:#1d2821;color:#e3e8dd;padding:20px"><h2 style="margin-bottom:8px">Progress data</h2><p class="muted" style="margin-bottom:15px">Progress stays in this browser. Export a backup to take it to another device or copy of this HTML file.</p><div style="display:grid;gap:8px"><button id="dialogExport">Export progress JSON</button><button id="dialogImport">Import progress JSON</button><button id="dialogReset">Reset progress</button><button id="dialogClose">Close</button></div></dialog>
+<dialog id="backupDialog" style="max-width:min(400px,90vw);border:1px solid #536653;border-radius:8px;background:#1d2821;color:#e3e8dd;padding:20px"><h2 style="margin-bottom:8px">Progress data</h2><p class="muted" style="margin-bottom:15px">Verified progress comes from the roadmap repository. Export, import and reset affect only your personal checklist on this device.</p><div style="display:grid;gap:8px"><button id="dialogExport">Export progress JSON</button><button id="dialogImport">Import progress JSON</button><button id="dialogReset">Reset progress</button><button id="dialogClose">Close</button></div></dialog>
 <dialog id="installDialog" class="install-dialog" aria-labelledby="installTitle">
 <h2 id="installTitle">Install SIS Roadmap</h2>
 <div id="installInstructions"></div>
@@ -88,17 +98,116 @@ let branch="All branches",statusFilter="All statuses",query="";
 let toastTimer;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function stat(ms){let n=0,d=0,complete=0;for(const m of ms){const keys=checkKeys(m);const count=keys.filter(k=>checked.has(k)).length;n+=keys.length;d+=count;if(count===keys.length)complete++}return {n,d,complete,total:ms.length,p:n?Math.round(d/n*100):0}}
-function isDone(m){return checkKeys(m).every(k=>checked.has(k))}
-function state(m){if(isDone(m))return ["complete","Complete"];if(checkKeys(m).some(k=>checked.has(k)))return ["inprogress","In progress"];if(m.deps.every(id=>isDone(BY_ID.get(id))))return ["ready","Ready"];return ["blocked","Waiting on deps"]}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({checked:[...checked],view,selected}));persistence=true}catch(e){persistence=false}const s=$("storageStatus");if(s)s.textContent=persistence?"Progress is stored on this device.":"Local storage unavailable. Export a backup."}
+// Published progress is independent of personal backups and local checkbox edits.
+const SNAPSHOT = KEY + ":published:" + location.pathname.replace(/index\.html$/, "");
+let published = null;
+let verified = new Set();
+let personal = location.protocol === "file:";
+const marked = key => (personal ? checked : verified).has(key);
+
+function validateProgress(data) {
+  const object = x => x && typeof x === "object" && !Array.isArray(x);
+  const text = x => typeof x === "string" && x.trim().length > 0;
+  const date = x => text(x) && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+    Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
+  const notes = x => Array.isArray(x) && x.every(text);
+  const requireValid = ok => { if (!ok) throw Error("Invalid published roadmap progress"); };
+  requireValid(object(data) && data.schema === 1 && text(data.version) && text(data.phase) &&
+    date(data.updated) && object(data.milestones) && notes(data.limitations) && Array.isArray(data.changelog));
+  const keys = new Set();
+  for (const [id, entry] of Object.entries(data.milestones)) {
+    requireValid(BY_ID.has(id) && object(entry) && Array.isArray(entry.tasks) &&
+      object(entry.acceptance) && notes(entry.limitations));
+    for (const index of entry.tasks) {
+      const key = id + ":t:" + index;
+      requireValid(Number.isInteger(index) && VALID.has(key) && !keys.has(key));
+      keys.add(key);
+    }
+    for (const [index, evidence] of Object.entries(entry.acceptance)) {
+      const key = id + ":v:" + index;
+      requireValid(VALID.has(key) && text(evidence));
+      keys.add(key);
+    }
+  }
+  const done = id => checkKeys(BY_ID.get(id)).every(k => keys.has(k));
+  for (const id of Object.keys(data.milestones)) {
+    requireValid(BY_ID.get(id).deps.every(done));
+  }
+  for (const item of data.changelog) {
+    requireValid(object(item) && date(item.date) && item.date <= data.updated &&
+      text(item.version) && text(item.summary) && text(item.increment) &&
+      (item.increment === "Planning" || BY_ID.has(item.increment.split(".")[0])));
+  }
+  return keys;
+}
+
+function showSource(label) {
+  $("sourceLabel").textContent = personal ? "Personal checklist · This device" :
+    published ? [published.version, published.phase, published.updated, label].join(" · ") : label;
+  $("switchSource").textContent = personal ? "View verified progress" : "Personal checklist";
+  $("switchSource").disabled = !published && personal;
+  $("updates").hidden = !published || personal;
+  if (published && !personal) {
+    $("releaseNotes").innerHTML = issueList(published.limitations) +
+      published.changelog.map(item => '<p><b>' + esc([item.date, item.version, item.increment].join(" · ")) +
+      '</b><br>' + esc(item.summary) + '</p>').join("");
+  }
+}
+function issueList(items) {
+  return items.length ? "<b>Known bugs and limitations</b><ul>" +
+    items.map(item => "<li>" + esc(item) + "</li>").join("") + "</ul>" : "";
+}
+function milestoneNotes(m) {
+  if (personal || !published) return "";
+  const entry = published.milestones[m.id];
+  if (!entry) return "";
+  return '<div class="notice">' + issueList(entry.limitations) +
+    published.changelog.filter(item => item.increment.split(".")[0] === m.id)
+      .map(item => "<p><b>" + esc(item.increment) + "</b> " + esc(item.summary) + "</p>").join("") + "</div>";
+}
+let sourceLabel = "Loading verified progress…";
+function selectSource(usePersonal) {
+  personal = usePersonal;
+  statusFilter = "All statuses";
+  showSource(sourceLabel);
+  render();
+}
+$("switchSource").onclick = () => selectSource(!personal);
+async function loadProgress() {
+  showSource(sourceLabel);
+  if (location.protocol === "file:") return;
+  try {
+    const response = await fetch("./progress.json", {cache:"no-store", signal:AbortSignal.timeout(10000)});
+    if (!response.ok) throw Error("Progress unavailable");
+    const data = await response.json();
+    verified = validateProgress(data);
+    published = data;
+    sourceLabel = response.headers.has("X-Roadmap-Offline") ? "Verified · Offline copy" : "Verified";
+    try { localStorage.setItem(SNAPSHOT, JSON.stringify(data)); } catch {}
+  } catch {
+    try {
+      const data = JSON.parse(localStorage.getItem(SNAPSHOT));
+      verified = validateProgress(data);
+      published = data;
+      sourceLabel = "Verified · Saved copy";
+    } catch {
+      sourceLabel = "Verified progress unavailable. Reload online.";
+    }
+  }
+  showSource(sourceLabel);
+  if (!personal) render();
+}
+function stat(ms){let n=0,d=0,complete=0;for(const m of ms){const keys=checkKeys(m);const count=keys.filter(k=>marked(k)).length;n+=keys.length;d+=count;if(count===keys.length)complete++}return {n,d,complete,total:ms.length,p:n?Math.round(d/n*100):0}}
+function isDone(m){return checkKeys(m).every(k=>marked(k))}
+function state(m){if(isDone(m))return ["complete","Complete"];if((!personal && published?.milestones[m.id]) || checkKeys(m).some(k=>marked(k)))return ["inprogress","In progress"];if(m.deps.every(id=>isDone(BY_ID.get(id))))return ["ready","Ready"];return ["blocked","Waiting on deps"]}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({checked:[...checked],view,selected}));persistence=true}catch(e){persistence=false}const s=$("storageStatus");if(s)s.textContent=persistence?"Backups and reset apply only to your personal checklist.":"Local storage unavailable. Export a backup."}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
 function setView(v,b="All branches"){if(!["overview","reference",...TRACKS.map(t=>t.id)].includes(v))return;view=v;branch=b;statusFilter="All statuses";query="";if(TRACKS.some(t=>t.id===v)){const ms=ALL.filter(m=>m.track===v&&(b==="All branches"||m.branch===b));if(!ms.some(m=>m.id===selected))selected=(ms.find(m=>!isDone(m))||ms[0])?.id||selected}persist();render();window.scrollTo({top:0,behavior:"auto"})}
 function go(id){const m=BY_ID.get(id);if(!m)return;view=m.track;branch="All branches";statusFilter="All statuses";query="";selected=id;persist();render();if(window.innerWidth<=1020)$("detail")?.scrollIntoView({block:"start"});else $("detail")?.scrollIntoView({block:"nearest"})}
 function choose(id){selected=id;persist();renderLane();renderDetail();if(window.innerWidth<=1020)$("detail")?.scrollIntoView({block:"start"});}
 function renderMetrics(){
  const s=stat(ALL);const taskN=ALL.reduce((a,m)=>a+m.tasks.length,0);const testN=ALL.reduce((a,m)=>a+m.tests.length,0);
- $("metrics").innerHTML=[[""+ALL.length,"DEVELOPMENT INCREMENTS"],[""+taskN,"IMPLEMENTATION TASKS"],[""+testN,"ACCEPTANCE CHECKS"],[s.p+"%","TOTAL CHECKLIST PROGRESS"]].map(([a,b])=>'<div class="metric"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join("");
+ $("metrics").innerHTML=[[""+ALL.length,"ROADMAP MILESTONES"],[""+taskN,"IMPLEMENTATION TASKS"],[""+testN,"ACCEPTANCE CHECKS"],[s.p+"%","TOTAL CHECKLIST PROGRESS"]].map(([a,b])=>'<div class="metric"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join("");
  $("sidePercent").textContent=s.p+"%";$("sideMeter").style.width=s.p+"%";$("sideCount").textContent=s.d+" / "+s.n+" checks · "+s.complete+" increments complete";
 }
 function navButton(text,v,b="All branches",num="",cls=""){return '<button class="nav-btn '+cls+' '+(view===v&&branch===b?"active":"")+'" data-view="'+esc(v)+'" data-branch="'+esc(b)+'"><span>'+esc(text)+'</span><span class="num">'+esc(num)+'</span></button>'}
@@ -112,7 +221,7 @@ function render(){renderMetrics();renderNav();if(view==="overview")renderOvervie
 function renderOverview(){
  const cards=TRACKS.map(t=>{const s=stat(ALL.filter(m=>m.track===t.id));return '<article class="overview-card"><div class="eyebrow">'+esc(t.id==="V0.01"?"Prototype":"Long-term expansion")+'</div><h2>'+esc(t.title)+'</h2><p>'+esc(t.description)+'</p><div class="mono gold small">'+esc(t.estimate)+'</div><div class="meter"><i style="width:'+s.p+'%"></i></div><div class="progress-label"><span>'+s.complete+' / '+s.total+' increments complete</span><span>'+s.p+'%</span></div><button class="primary" data-view="'+t.id+'">Open roadmap →</button></article>'}).join("");
  const branchCards=[...new Set(ALL.filter(m=>m.track==="FULL").map(m=>m.branch))].map(b=>{const ms=ALL.filter(m=>m.track==="FULL"&&m.branch===b);const s=stat(ms);return '<button class="branch-card" data-view="FULL" data-branch="'+esc(b)+'"><b>'+esc(b)+'</b><small>'+ms.length+' increments · '+s.complete+' complete</small><div class="meter"><i style="width:'+s.p+'%"></i></div></button>'}).join("");
- $("content").innerHTML='<div class="overview-grid">'+cards+'</div><section class="overview-section"><h2>Scope agreement</h2><div class="comparison"><article class="overview-card"><div class="eyebrow">First playable build</div><ul><li>1 island, 5 locations, 2 hostile factions</li><li>9 founding people, 10–30 total battle participants</li><li>3 vehicles, 1 mage, 3 abilities, 5 resources</li><li>6 functional buildings + captain residence</li><li>4 operation types, persistent outcomes, manual saves</li><li>Minimal context-sensitive UI and consolidated reports</li></ul></article><article class="overview-card"><div class="eyebrow">Full vision</div><ul><li>10 major regions, archipelago and mainland</li><li>150–500 personnel target, squads to companies</li><li>Five equipment generations, combined arms, aviation and navy</li><li>Living HQs, individual lives, industry and physical logistics</li><li>Rare innate magic, autonomous factions, diplomacy and crises</li><li>Optional milestones, unrestricted saving, fail-forward</li></ul></article></div></section><section class="overview-section"><h2>Expansion branches</h2><p class="caption">Each branch contains linked increments. Waiting on dependencies is a planning signal; you can inspect or work on any increment.</p><div class="branch-grid">'+branchCards+'</div></section><section class="overview-card"><h2>How to use this plan</h2><p>Open an increment to read its objectives and checklist. Check implementation items only when done and acceptance checks only after verification. Copy the Codex brief for a focused working session. Check prerequisites before starting dependent work; maintain one known-good playable build.</p><p style="margin-bottom:0">Plans are estimates and suggested implementation order. The browser prototype was a successful visualization experiment; the real game implementation and performance remain unverified.</p></section>';
+ $("content").innerHTML='<div class="overview-grid">'+cards+'</div><section class="overview-section"><h2>Scope agreement</h2><div class="comparison"><article class="overview-card"><div class="eyebrow">First playable build</div><ul><li>1 island, 5 locations, 2 hostile factions</li><li>9 founding people, 10–30 total battle participants</li><li>3 vehicles, 1 mage, 3 abilities, 5 resources</li><li>6 functional buildings + captain residence</li><li>4 operation types, persistent outcomes, manual saves</li><li>Minimal context-sensitive UI and consolidated reports</li></ul></article><article class="overview-card"><div class="eyebrow">Full vision</div><ul><li>10 major regions, archipelago and mainland</li><li>150–500 personnel target, squads to companies</li><li>Five equipment generations, combined arms, aviation and navy</li><li>Living HQs, individual lives, industry and physical logistics</li><li>Rare innate magic, autonomous factions, diplomacy and crises</li><li>Optional milestones, unrestricted saving, fail-forward</li></ul></article></div></section><section class="overview-section"><h2>Expansion branches</h2><p class="caption">Each branch contains linked increments. Waiting on dependencies is a planning signal; you can inspect or work on any increment.</p><div class="branch-grid">'+branchCards+'</div></section><section class="overview-card"><h2>How to use this plan</h2><p>Open an increment to read its objectives and checklist. Verified progress is maintained in the roadmap repository. Switch to Personal checklist to track your own checks on this device. Copy the Codex brief for a focused working session. Check prerequisites before starting dependent work; maintain one known-good playable build.</p><p style="margin-bottom:0">Plans are estimates and suggested implementation order. The browser prototype was a successful visualization experiment; the real game implementation and performance remain unverified.</p></section>';
 }
 function renderReference(){
  $("content").innerHTML='<div class="track-head"><div><h2>Design reference</h2><p>Agreed decisions, scope boundaries and provisional values from the planning discussions.</p></div></div><div class="reference-actions"><button id="expandRef">Expand all</button><button id="collapseRef">Collapse all</button><button id="copyRef">Copy all text</button></div><div class="reference">'+DATA.design.map((d,i)=>'<details '+(i===0||i===1?'open':'')+'><summary>'+esc(d.title)+'</summary><div class="ref-body">'+d.paras.map(p=>'<p>'+esc(p)+'</p>').join("")+(d.bullets.length?'<ul>'+d.bullets.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul>':'')+'</div></details>').join("")+'</div>';
@@ -141,12 +250,14 @@ function renderDetail(keepScroll=false){
  const ms=filtered();const m=ms.find(a=>a.id===selected);
  if(!m){ds.innerHTML='<div class="empty"><h3>No increment selected</h3>Choose an increment or clear the filters.</div>';return}
  const s=stat([m]),[cl,label]=state(m);const index=ms.indexOf(m);
- const taskChecks=(list,type)=>list.map((val,i)=>{const key=m.id+":"+type+":"+i;return '<label class="check '+(checked.has(key)?"checked":"")+'"><input type="checkbox" data-check="'+key+'" '+(checked.has(key)?"checked":"")+'><span>'+(type==="v"?'<span class="testmark">VERIFY '+String(i+1).padStart(2,"0")+'</span>':'')+esc(val)+'</span></label>'}).join("");
+ const taskChecks=(list,type)=>list.map((val,i)=>{const key=m.id+":"+type+":"+i;const proof=!personal && type==="v" && published?.milestones[m.id]?.acceptance[i];return '<label class="check '+(marked(key)?"checked":"")+'"><input type="checkbox" data-check="'+key+'" '+(personal?"":"disabled ")+''+(marked(key)?"checked":"")+'><span>'+(type==="v"?'<span class="testmark">VERIFY '+String(i+1).padStart(2,"0")+'</span>':'')+esc(val)+(proof?'<small class="evidence">'+esc(proof)+'</small>':'')+'</span></label>'}).join("");
  const deps=m.deps.length?m.deps.map(dep=>'<button class="dep '+(isDone(BY_ID.get(dep))?"done":"missing")+'" data-go="'+dep+'">'+esc(dep)+" · "+esc(BY_ID.get(dep).title)+(isDone(BY_ID.get(dep))?" ✓":" ↗")+'</button>').join(""):'<small>No prerequisites. This increment can be started.</small>';
- ds.innerHTML='<div class="detail-head"><div class="line"><span class="eyebrow">'+esc(m.id+' / '+m.branch)+'</span><span class="status '+cl+'">'+esc(label)+'</span></div><h2>'+esc(m.title)+'</h2><p>'+esc(m.goal)+'</p><div class="meter"><i style="width:'+s.p+'%"></i></div><div class="progress-label"><span>'+s.d+' of '+s.n+' checks complete</span><span>'+s.p+'%</span></div><div class="detail-actions"><button class="primary" id="copyTask">Copy Codex task brief</button><button class="back-to-list" id="browseList">↑ Browse increments</button><button id="markAll">'+(isDone(m)?"Clear checks":"Mark all verified")+'</button></div></div><div class="detail-body"><div class="section"><div class="section-title"><h3>Prerequisites</h3><small>'+m.deps.filter(d=>isDone(BY_ID.get(d))).length+'/'+m.deps.length+' complete</small></div><div class="dep-wrap">'+deps+'</div></div><div class="section"><div class="section-title"><h3>What will be added</h3><small>'+m.tasks.length+' TASKS</small></div>'+taskChecks(m.tasks,"t")+'</div><div class="section"><div class="section-title"><h3>Acceptance criteria</h3><small>'+m.tests.length+' CHECKS</small></div>'+taskChecks(m.tests,"v")+'</div><div class="section"><div class="section-title"><h3>Scope boundary &amp; notes</h3></div><div class="notice">'+m.defer.map(d=>'<p>'+esc(d)+'</p>').join("")+'</div></div></div><div class="detail-foot"><button data-select="'+(ms[index-1]?.id||"")+'" '+(index===0?"disabled":"")+'>← Previous</button><button data-select="'+(ms[index+1]?.id||"")+'" '+(index===ms.length-1?"disabled":"")+'>Next →</button></div>';
+ ds.innerHTML='<div class="detail-head"><div class="line"><span class="eyebrow">'+esc(m.id+' / '+m.branch)+'</span><span class="status '+cl+'">'+esc(label)+'</span></div><h2>'+esc(m.title)+'</h2><p>'+esc(m.goal)+'</p><div class="meter"><i style="width:'+s.p+'%"></i></div><div class="progress-label"><span>'+s.d+' of '+s.n+' checks complete</span><span>'+s.p+'%</span></div><div class="detail-actions"><button class="primary" id="copyTask">Copy Codex task brief</button><button class="back-to-list" id="browseList">↑ Browse increments</button><button id="markAll">'+(isDone(m)?"Clear checks":"Mark all locally")+'</button></div></div><div class="detail-body"><div class="section"><div class="section-title"><h3>Prerequisites</h3><small>'+m.deps.filter(d=>isDone(BY_ID.get(d))).length+'/'+m.deps.length+' complete</small></div><div class="dep-wrap">'+deps+'</div></div><div class="section"><div class="section-title"><h3>What will be added</h3><small>'+m.tasks.length+' TASKS</small></div>'+taskChecks(m.tasks,"t")+'</div><div class="section"><div class="section-title"><h3>Acceptance criteria</h3><small>'+m.tests.length+' CHECKS</small></div>'+taskChecks(m.tests,"v")+'</div><div class="section"><div class="section-title"><h3>Scope boundary &amp; notes</h3></div><div class="notice">'+m.defer.map(d=>'<p>'+esc(d)+'</p>').join("")+'</div></div></div><div class="detail-foot"><button data-select="'+(ms[index-1]?.id||"")+'" '+(index===0?"disabled":"")+'>← Previous</button><button data-select="'+(ms[index+1]?.id||"")+'" '+(index===ms.length-1?"disabled":"")+'>Next →</button></div>';
+ $("markAll").hidden = !personal;
+ ds.querySelector(".detail-body").insertAdjacentHTML("afterbegin",milestoneNotes(m));
  ds.querySelector(".detail-body").scrollTop=oldScroll;
  $("copyTask").onclick=()=>copyText(taskBrief(m),"Codex task brief copied");$("browseList").onclick=()=>$("lane").scrollIntoView({block:"start"});
- $("markAll").onclick=()=>{if(isDone(m)){checkKeys(m).forEach(k=>checked.delete(k))}else{if(!confirm("Mark all implementation tasks and acceptance checks as verified? Only do this if you have actually completed and tested them."))return;checkKeys(m).forEach(k=>checked.add(k))}persist();renderMetrics();renderNav();renderLane();renderDetail(true)};
+ $("markAll").onclick=()=>{if(!personal)return;if(isDone(m)){checkKeys(m).forEach(k=>checked.delete(k))}else{if(!confirm("Check all items in your personal checklist? Only do this if you have actually completed and tested them."))return;checkKeys(m).forEach(k=>checked.add(k))}persist();renderMetrics();renderNav();renderLane();renderDetail(true)};
 }
 function taskBrief(m){return "STANDARD ISSUE SORCERY — "+m.id+" / "+m.title+"\n\nRead AGENTS.md, relevant game design and architecture docs, and current project state before editing. Follow the existing Godot 4/GDScript project (or documented engine decision). No paid services or manual coding by the user. Check existing implementation and dependencies before changing files. Keep the game playable and preserve persistent IDs, resources and saved state.\n\nOBJECTIVE\n"+m.goal+"\n\nDEPENDENCIES\n"+(m.deps.map(d=>d+" — "+BY_ID.get(d).title).join("\n")||"None")+"\n\nIMPLEMENTATION\n"+m.tasks.map(t=>"- "+t).join("\n")+"\n\nACCEPTANCE CRITERIA\n"+m.tests.map(t=>"- "+t).join("\n")+"\n\nSCOPE BOUNDARY\n"+m.defer.map(t=>"- "+t).join("\n")+"\n\nWork incrementally. Add automated tests where practical, launch and test the scene/build when available, fix observed errors, report actual verification and remaining limitations, and update the relevant project docs/changelog. Do not claim an unrun test passed. Avoid unrelated refactors. Preserve a working Git baseline."}
 function designText(){return "STANDARD ISSUE SORCERY — DESIGN REFERENCE\n\n"+DATA.design.map(d=>d.title.toUpperCase()+"\n"+[...d.paras,...d.bullets.map(b=>"- "+b)].join("\n")).join("\n\n")}
@@ -154,13 +265,14 @@ async function copyText(s,success){try{if(navigator.clipboard&&window.isSecureCo
 function copyDesign(){copyText(designText(),"Design reference copied")}
 function exportProgress(){const blob=new Blob([JSON.stringify({app:"Standard Issue Sorcery Roadmap",version:1,checked:[...checked],exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="SIS-roadmap-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Progress backup exported")}
 function importProgress(){$("backupDialog").close();$("progressFile").click()}
-function resetProgress(){if(!confirm("Clear all locally saved roadmap checkmarks? Export a backup first if you want to preserve them."))return;checked.clear();persist();render();$("backupDialog").close();toast("Roadmap progress reset")}
-$("progressFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.version!==1||!Array.isArray(obj.checked)||obj.checked.some(v=>typeof v!=="string"))throw Error("Invalid format");if(!confirm("Replace current checklist progress with this backup?"))return;checked=new Set(obj.checked.filter(k=>VALID.has(k)));persist();render();toast("Progress imported")}catch(err){toast("Could not import this progress file.")}finally{e.target.value=""}};
+function resetProgress(){if(!confirm("Clear all locally saved roadmap checkmarks? Export a backup first if you want to preserve them."))return;checked.clear();persist();render();$("backupDialog").close();toast("Personal checklist reset")}
+$("progressFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.version!==1||!Array.isArray(obj.checked)||obj.checked.some(v=>typeof v!=="string"))throw Error("Invalid format");if(!confirm("Replace your personal checklist with this backup?"))return;checked=new Set(obj.checked.filter(k=>VALID.has(k)));persist();selectSource(true);toast("Personal checklist imported")}catch(err){toast("Could not import this progress file.")}finally{e.target.value=""}};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.view)setView(b.dataset.view,b.dataset.branch||"All branches");if(b.dataset.go)go(b.dataset.go);if(b.dataset.select)choose(b.dataset.select)});
-document.addEventListener("change",e=>{const key=e.target.dataset.check;if(!key||!VALID.has(key))return;const at=e.target.checked;if(at)checked.add(key);else checked.delete(key);persist();renderMetrics();renderNav();renderLane();renderDetail(true);const next=document.querySelector('[data-check="'+key+'"]');next?.focus({preventScroll:true})});
+document.addEventListener("change",e=>{const key=e.target.dataset.check;if(!personal||!key||!VALID.has(key))return;const at=e.target.checked;if(at)checked.add(key);else checked.delete(key);persist();renderMetrics();renderNav();renderLane();renderDetail(true);const next=document.querySelector('[data-check="'+key+'"]');next?.focus({preventScroll:true})});
 $("copyDesign").onclick=copyDesign;$("exportProgress").onclick=exportProgress;$("importProgress").onclick=importProgress;$("resetProgress").onclick=resetProgress;$("mobileBackup").onclick=()=>$("backupDialog").showModal();$("dialogExport").onclick=exportProgress;$("dialogImport").onclick=importProgress;$("dialogReset").onclick=resetProgress;$("dialogClose").onclick=()=>$("backupDialog").close();
 render();
 
+loadProgress();
 let installPrompt = null;
 const installButton = $("installApp");
 const installed = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -199,7 +311,7 @@ installButton.onclick = async () => {
   } else {
     instructions = "<ol><li>Open the hosted page in Chrome or Edge.</li><li>Look for the install icon in the address bar or the browser menu.</li><li>Choose Install. The roadmap will open in its own window.</li></ol><p>Safari on macOS also supports adding a website to the Dock on compatible versions.</p>";
   }
-  $("installInstructions").innerHTML = instructions + "<p class='small' style='margin:14px 0'>Open the app online once and allow offline files to finish caching. Your progress is saved locally per device; use Export progress and Import progress to transfer it.</p>";
+  $("installInstructions").innerHTML = instructions + "<p class='small' style='margin:14px 0'>Open the app online once and allow offline files to finish caching. Verified updates load online. Personal checkmarks stay on this device.</p>";
   $("installDialog").showModal();
 };
 $("closeInstall").onclick = () => $("installDialog").close();

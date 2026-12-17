@@ -23,10 +23,19 @@ The app runs in standalone mode with its own app icon. A PWA is not a separately
 
 ## Progress and privacy
 
-Progress lives in browser localStorage on the current device and website origin. It does not automatically sync across devices. Use **Progress data → Export progress** on one device and **Import progress** on another. If you used the old portable HTML roadmap, export the old progress first and import that JSON into the hosted app. Publishing the app does not upload your local progress. Do not commit a progress export to the public repository.
+The default view shows the published progress.json on every device. Reload online for updates. Offline launches use cached data and show its date. The Personal checklist retains previous localStorage checkmarks. Import, export and reset apply to personal data only. Nothing in the browser writes to GitHub. Direct file opening supports the personal view only.
+
+## Updating verified progress
+
+1. Check the working tree and public origin. Prepare a plain-language summary after each increment. Never copy game code, private files, development logs, credentials or personal exports here.
+2. In progress.json set updated (YYYY-MM-DD), version and phase. Prepend a changelog item with date, version, increment (for example P0.A) and summary. Keep global limitations and current bugs accurate.
+3. Add an entry under milestones when work begins. Use the existing milestone ID. An omitted entry is ready or waiting according to prerequisites. A present entry is in progress until all tasks and acceptance checks pass. No duplicate status field is needed.
+4. Use zero-based positions from the embedded DATA tasks and tests in index.html. For example, an initial entry is `"P0": {"tasks": [], "acceptance": {}, "limitations": []}`. Add 0 to tasks after the first entire task is done. For the first successfully verified test add key "0" to acceptance with a concise public description of the evidence. Leave failed or unrun checks absent. Remove invalidated evidence and identify regressions in limitations. Review affected dependencies.
+5. Change milestone definitions only for approved design revisions. Preserve IDs and append items when possible. If reordering, migrate existing indices and personal backup mappings before publishing. Review every affected check against the revised wording.
+6. Run `node verify.cjs` and preview online and offline. Verify checklist counts, dependencies, known issues, changelog and personal data isolation. Review only named roadmap changes. Show the proposed update to the director and wait for explicit approval before pushing to main. Confirm Pages deployment and compare the hosted progress file to the approved revision. If necessary prepare a revert for approval.
 
 ## Local development
 
-Open the root directly for basic offline HTML viewing (install and service worker unavailable on file://), or use a local web server on localhost to test the PWA. With Python installed, run `python -m http.server 8000` from this folder and open http://localhost:8000. Test online, then disconnect and reload. GitHub Pages provides HTTPS in production.
+Open the root directly for basic offline HTML viewing (install and service worker unavailable on file://), or use a local web server on localhost to test the PWA. With Python installed, run `py -m http.server 8000 --bind 127.0.0.1` from this folder and open http://localhost:8000. Test online, then disconnect and reload. GitHub Pages provides HTTPS in production.
 
-When changing cached icons or assets, increment the CACHE version in sw.js. The HTML is fetched network-first and retained offline on successful navigation.
+When changing cached icons or assets, increment the CACHE version in sw.js. Progress-only revisions do not need a cache version change. The HTML is fetched network-first and retained offline on successful navigation.
