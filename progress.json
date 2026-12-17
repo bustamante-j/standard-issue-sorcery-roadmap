@@ -1,13 +1,120 @@
 {
   "schema": 1,
   "version": "V0.01",
-  "phase": "Planning",
+  "phase": "Development",
   "updated": "2026-12-17",
-  "milestones": {},
+  "milestones": {
+    "P0": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Clean clone imported and launched on Windows.",
+        "1": "Smoke test passed, deliberate failure returned 1 and a test save survived rollback.",
+        "2": "Shared handoff and milestone criteria reviewed."
+      },
+      "limitations": []
+    },
+    "P1": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "1": "Reviewed normal zoom and low preset captures on the target Windows laptop.",
+        "2": "Inspected fullscreen 1920×1080 world and native overlay."
+      },
+      "limitations": [
+        "Hidden test actor excluded from rendering and picking. Live combat visibility awaits P2.",
+        "Preview supports inspection only. No unit orders or combat."
+      ]
+    }
+  },
   "limitations": [
-    "Game implementation has not started. No build or gameplay checks are available yet."
+    "Windows export awaits matching engine templates."
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.F",
+      "summary": "Reviewed day, night and low-detail views and added wind ambience."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.E",
+      "summary": "Tested hover, selection and hidden actor exclusion."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.D",
+      "summary": "Added original troops, truck and tracked vehicle silhouettes."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.C",
+      "summary": "Built the island, woods, pier and coastal post."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.B",
+      "summary": "Added bounded camera controls and reset."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P1.A",
+      "summary": "Separated pixelated world and native interface."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.F",
+      "summary": "Tested clean clone and missing-template diagnostics."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.E",
+      "summary": "Checked launcher paths."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.D",
+      "summary": "Verified pass and failure reporting."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.C",
+      "summary": "Opened the ready screen."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.B",
+      "summary": "Documented architecture, lore and art direction."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P0.A",
+      "summary": "Established local checkpoints."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
