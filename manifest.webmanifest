@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Standard Issue Sorcery — Roadmap",
+  "short_name": "SIS Roadmap",
+  "description": "Offline development command center for Standard Issue Sorcery.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#101513",
+  "theme_color": "#17221c",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
