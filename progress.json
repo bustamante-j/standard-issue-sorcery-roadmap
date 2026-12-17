@@ -142,12 +142,72 @@
       "limitations": [
         "One named driver per vehicle. Tactical checkpoints are in memory. Difficulty and timing need playtesting."
       ]
+    },
+    "P8": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Used graphical input to close panels and inspect active workshop and research jobs against simulation timers.",
+        "1": "Compared HQ jobs and restored a pending event, accepted it, reloaded and verified one cost and one trained recruit.",
+        "2": "Inspected the interface at 1280×720 and 1920×1080. Tested guide access, Tab, Enter, Escape and minimap clicks."
+      },
+      "limitations": [
+        "Sound mix and mission pacing await player feedback. Settings apply for the current session. Mid-battle disk saves remain pending."
+      ]
     }
   },
   "limitations": [
     "Windows export awaits matching engine templates."
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.G",
+      "summary": "Added a withdrawal briefing, control guide and graphics and sound controls."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.F",
+      "summary": "Synthesized vehicle, movement, combat, resonance and radio cues."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.E",
+      "summary": "Saved radio history, pending choices and one-time consequences."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.D",
+      "summary": "Added ten scheduled field events."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.C",
+      "summary": "Added original pixel portraits and native-resolution personnel cards."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.B",
+      "summary": "Connected HQ summaries, reports, keyboard navigation and panel dismissal."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P8.A",
+      "summary": "Added a compact resource strip, tactical minimap and selection commands."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
