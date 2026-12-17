@@ -95,6 +95,7 @@
       "tasks": [
         0,
         1,
+        2,
         3,
         4,
         5
@@ -104,8 +105,42 @@
         "1": "Inspected both job timers and restored active work from a checkpoint.",
         "2": "Verified spent ammunition, recovered cargo fixture and repeat return rejection."
       },
+      "limitations": []
+    },
+    "P6": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Verified hidden changes leave old reports unchanged.",
+        "1": "Verified selected deployment and captured-site yields after reload.",
+        "2": "Verified scout-only return without combat."
+      },
       "limitations": [
-        "Vehicle fuel and recovered cargo tested with fixtures. Live vehicles, convoys and casting await P7."
+        "Recon resolves on dispatch."
+      ]
+    },
+    "P7": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Ran planning, combat, withdrawal, report and HQ return through the session controller.",
+        "1": "Recovered a disabled truck, kept its driver alive and repaired captured transport at the workshop.",
+        "2": "Verified casting costs, cooldown, rest, injury eligibility, territory and saved mission outcomes."
+      },
+      "limitations": [
+        "One named driver per vehicle. Tactical checkpoints are in memory. Difficulty and timing need playtesting."
       ]
     }
   },
@@ -113,6 +148,96 @@
     "Windows export awaits matching engine templates."
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.I",
+      "summary": "Recorded named outcomes and guarded against duplicate returns."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.H",
+      "summary": "Added outpost defense and damage on failure."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.G",
+      "summary": "Added contested settlement capture."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.F",
+      "summary": "Added road interception and recoverable cargo."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.E",
+      "summary": "Added ward, pulse, discharge and fatigue."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.D",
+      "summary": "Enabled workshop recovery of disabled vehicles."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.C",
+      "summary": "Added trucks, armored cars, tanks and fuel consumption."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.B",
+      "summary": "Reconstructed paused tactical state."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P7.A",
+      "summary": "Linked mission plans and supply reservations."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.F",
+      "summary": "Verified persistent capture and yields."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.E",
+      "summary": "Connected roster preparation."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.D",
+      "summary": "Added quiet scouting."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.C",
+      "summary": "Separated current state from intel."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.B",
+      "summary": "Scheduled two local factions."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P6.A",
+      "summary": "Mapped five island sites."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
