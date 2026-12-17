@@ -72,12 +72,131 @@
         "Automatic home checkpoint only. Active encounters cannot resume.",
         "Treatment times and casualty rates remain provisional."
       ]
+    },
+    "P4": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Tested blocked plots, one-time construction charges and building inspection.",
+        "1": "Verified timed recruitment, bed reservation and hospital recovery.",
+        "2": "Loaded a damaged base and active jobs after an encounter."
+      },
+      "limitations": [
+        "Two expansion plots. Static defenses only."
+      ]
+    },
+    "P5": {
+      "tasks": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Shortages, caps, paused work and equal elapsed time at both speeds verified.",
+        "1": "Inspected both job timers and restored active work from a checkpoint.",
+        "2": "Verified spent ammunition, recovered cargo fixture and repeat return rejection."
+      },
+      "limitations": [
+        "Vehicle fuel and recovered cargo tested with fixtures. Live vehicles, convoys and casting await P7."
+      ]
     }
   },
   "limitations": [
     "Windows export awaits matching engine templates."
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.G",
+      "summary": "Verified queue and ledger persistence."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.F",
+      "summary": "Reconciled spent and returned supplies once."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.E",
+      "summary": "Added six research projects."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.D",
+      "summary": "Connected paid care and repairs."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.C",
+      "summary": "Added standard and light ammunition presets."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.B",
+      "summary": "Scheduled harvest, consumption and salvage."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P5.A",
+      "summary": "Added five shared resources and a ledger."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.G",
+      "summary": "Verified base state on return."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.F",
+      "summary": "Added housing cutaways and care."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.E",
+      "summary": "Verified volunteer training and housing capacity."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.D",
+      "summary": "Connected facility inspection."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.C",
+      "summary": "Added timed construction."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.B",
+      "summary": "Checked plot validation and costs."
+    },
+    {
+      "date": "2026-12-17",
+      "version": "V0.01",
+      "increment": "P4.A",
+      "summary": "Added damaged facilities."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
