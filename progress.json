@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "version": "V0.01",
-  "phase": "Development",
-  "updated": "2026-12-17",
+  "phase": "Prototype complete",
+  "updated": "2026-12-19",
   "milestones": {
     "P0": {
       "tasks": [
@@ -160,12 +160,79 @@
       "limitations": [
         "Sound mix and mission pacing await player feedback. Settings apply for the current session. Mid-battle disk saves remain pending."
       ]
+    },
+    "P9": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "acceptance": {
+        "0": "Launched the extracted Windows candidate. Reached scouting, convoy interception, settlement capture and HQ defense with persistent results.",
+        "1": "Validated combat and HQ restores, single return receipts, casualty permanence and saved recruitment progress.",
+        "2": "Visibility checks and graphical input tests passed. At 1080p with 30 participants on low detail, all three measured p95 frame times stayed below 10 ms.",
+        "3": "Tagged V0.01 locally and archived separate source and Windows packages. Checksums and extracted launch passed."
+      },
+      "limitations": [
+        "An isolated 164 ms frame during concurrent testing did not recur in three follow-ups. Director feedback on pacing and audio remains open."
+      ]
     }
   },
   "limitations": [
-    "Windows export awaits matching engine templates."
+    "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "version": "V0.01",
+      "increment": "P9.H",
+      "summary": "Completed the Windows prototype release and verified the offline archive. Full-game development has not started."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01",
+      "increment": "P9.G",
+      "summary": "Automated fresh and resumed campaign sessions each passed 30 minutes. Verified withdrawal, recovery and redeployment."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.F",
+      "summary": "Exported the offline Windows build, included setup and recovery guidance and verified the extracted launch."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.E",
+      "summary": "Verified a second deployment after losing supplies, including training and treatment on salvage."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.D",
+      "summary": "Profiled 10, 20 and 30 participants on both detail settings. Reused projected axes for selection rings."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.C",
+      "summary": "Tested reconstruction and one-time outcomes. Fixed missing battle controls after loading."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.B",
+      "summary": "Added overwrite confirmation, integrity checks and previous-generation recovery."
+    },
+    {
+      "date": "2026-12-18",
+      "version": "V0.01",
+      "increment": "P9.A",
+      "summary": "Added manual save branches, including active operations and field orders."
+    },
     {
       "date": "2026-12-17",
       "version": "V0.01",
