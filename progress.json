@@ -187,6 +187,12 @@
   "changelog": [
     {
       "date": "2026-12-19",
+      "version": "V0.01 preview",
+      "increment": "P1.D",
+      "summary": "Infantry design follow-up. Added ten distinct field uniforms and equipment sets across the nine founders and militia. Verified in combat. Walking and combat animations remain pending."
+    },
+    {
+      "date": "2026-12-19",
       "version": "V0.01",
       "increment": "P9.H",
       "summary": "Completed the Windows prototype release and verified the offline archive. Full-game development has not started."
