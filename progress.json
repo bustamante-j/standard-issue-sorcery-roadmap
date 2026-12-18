@@ -188,6 +188,12 @@
     {
       "date": "2026-12-19",
       "version": "V0.01 preview",
+      "increment": "Planning",
+      "summary": "Organized editable art and game assets by category. Drafted a rifle-first weapon design plan. Weapon models are unchanged."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01 preview",
       "increment": "P1.D",
       "summary": "Infantry design follow-up. Added ten distinct field uniforms and equipment sets across the nine founders and militia. Verified in combat. Walking and combat animations remain pending."
     },
