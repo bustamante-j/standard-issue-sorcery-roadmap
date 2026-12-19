@@ -189,6 +189,12 @@
       "date": "2026-12-19",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "B01–B03 Exercise playtest. Added trenches, ruins, slower aiming and suppression reactions. Across ten seeded direct advances, median duration rose from 14.6 to 31 seconds. Windows launch verified. Director review, AI decisions and rescues remain open."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "Planned seven steps for slower battles, starting with one exercise map, trenches and a pacing review. Enemy cover decisions and friendly casualty rescue follow. No gameplay changes yet."
     },
     {
