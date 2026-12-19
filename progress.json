@@ -189,6 +189,12 @@
       "date": "2026-12-19",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "Planned the starting island in 12 increments. Five miniature settlements gain detail as the camera approaches. A separate action opens base management. Implementation has not started."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "L01–L10 locomotion review. Added walking, jogging, turns, footstep timing and HQ idles. Special gaits remain previews. Automated checks and Windows launch passed. Director review and occasional frame stalls remain open."
     },
     {
