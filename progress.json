@@ -189,6 +189,12 @@
       "date": "2026-12-19",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "Planned seven steps for slower battles, starting with one exercise map, trenches and a pacing review. Enemy cover decisions and friendly casualty rescue follow. No gameplay changes yet."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "SI00 and partial C01–C02. Verified inland HQ entry and return, new rifle grips and one-shot recoil with a muzzle flash. The first shot raises the weapon instantly. Reload animations remain deferred."
     },
     {
