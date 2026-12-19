@@ -189,6 +189,12 @@
       "date": "2026-12-19",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "SI00 visual review. Tested a separate miniature island with five selectable locations and a read-only HQ visit. The campaign map and saves remain unchanged."
+    },
+    {
+      "date": "2026-12-19",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "Planned the starting island in 12 increments. Five miniature settlements gain detail as the camera approaches. A separate action opens base management. Implementation has not started."
     },
     {
