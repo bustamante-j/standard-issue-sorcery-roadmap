@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "milestones": {
     "P0": {
       "tasks": [
@@ -185,6 +185,12 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "version": "V0.01 preview",
+      "increment": "Planning",
+      "summary": "B04–B07 battle preview adds militia patrols and fallback, friendly cover movement and interruptible casualty drags. Save replay, named rescue history, 16 test groups and Windows launch passed. Frame times increased. Live balance and performance review remain open. Evacuation still requires victory."
+    },
     {
       "date": "2026-12-19",
       "version": "V0.01 preview",
