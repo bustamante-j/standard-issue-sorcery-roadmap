@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "milestones": {
     "P0": {
       "tasks": [
@@ -185,6 +185,12 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
+      "increment": "Planning",
+      "summary": "A03–A11 squad preview adds contact signals, wounded fallback, automatic medic care, reloads, shared ammunition, partner protection and individual stress reactions. Three autonomy policies are available for selected troops. All 17 test groups and Windows launch passed. Live readability, balance and performance review remain open."
+    },
     {
       "date": "2026-12-20",
       "version": "V0.01 preview",
