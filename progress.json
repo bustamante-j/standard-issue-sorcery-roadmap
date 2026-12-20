@@ -189,6 +189,12 @@
       "date": "2026-12-21",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "MG01–MG03 Exercise preview adds a Kestrel machine gunner alongside the existing medic. Stationary bursts suppress nearby exposed opponents. Old squads retain their weapons. All 18 test groups and Windows launch passed. Direct pushes cost more casualties in practice. Balance and visual review remain open."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "A03–A11 squad preview adds contact signals, wounded fallback, automatic medic care, reloads, shared ammunition, partner protection and individual stress reactions. Three autonomy policies are available for selected troops. All 17 test groups and Windows launch passed. Live readability, balance and performance review remain open."
     },
     {
