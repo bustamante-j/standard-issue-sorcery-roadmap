@@ -189,6 +189,12 @@
       "date": "2026-12-20",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "Soldier autonomy A01 and A09 started. New practice battles have wider flanking lanes and four extra barricades. Idle infantry can seek cover on sight using individual traits and skill. All 17 test groups passed, including legacy layout and profile checks. Covered formation destinations, wider autonomy and live balance review remain open."
+    },
+    {
+      "date": "2026-12-20",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "B04–B07 battle preview adds militia patrols and fallback, friendly cover movement and interruptible casualty drags. Save replay, named rescue history, 16 test groups and Windows launch passed. Frame times increased. Live balance and performance review remain open. Evacuation still requires victory."
     },
     {
