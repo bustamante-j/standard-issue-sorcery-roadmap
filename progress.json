@@ -188,6 +188,12 @@
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
+      "increment": "P6.C10-C12",
+      "summary": "Army marches now use 12 points per turn on fixed island routes. Preview a trip, advance one point or march to the marked stop. Scout and attack with troops at the objective. Checks covered a saved two-turn mine journey, camp capture through the report, withdrawal, movement limits, remote deployment rejection and Windows launch. One army only. Free movement off roads, a second army and playable Falcon remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
       "increment": "P6.C07-C09",
       "summary": "Captured sites now offer local support buildings and garrisons. Form and rename one stationary army, assign soldiers and see the current officer and headcount on the island. Checks covered paused training on loss and recapture, local treatment, roster saves, command succession and banner layout at three sizes. The Windows build launched successfully. Marker playtesting, marches and playable Falcon remain pending."
     },
