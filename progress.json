@@ -188,6 +188,12 @@
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
+      "increment": "P6.C01-C02",
+      "summary": "The standalone Karstovia campaign preview introduces a settlement drawer, construction and recruitment orders, and Falcon’s army banner. Movement uses a per-turn budget. Click tests passed at three window sizes, including a march across turns. This preview has no saves, enemy phase or tactical combat. Campaign integration awaits interface review."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
       "increment": "P7.FS1-FS4",
       "summary": "Campaign HQ now leads from volunteer training to scouting and attacking the militia camp. Suggested teams are editable. Camp defenders follow the live garrison and captured fuel output appears in the report. A seeded Windows rehearsal returned to HQ after capture. The camp uses the existing battlefield. Wider balance testing remains open."
     },
