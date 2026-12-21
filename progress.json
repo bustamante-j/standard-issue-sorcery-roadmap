@@ -188,6 +188,12 @@
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
+      "increment": "P7.FS1-FS4",
+      "summary": "Campaign HQ now leads from volunteer training to scouting and attacking the militia camp. Suggested teams are editable. Camp defenders follow the live garrison and captured fuel output appears in the report. A seeded Windows rehearsal returned to HQ after capture. The camp uses the existing battlefield. Wider balance testing remains open."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
       "increment": "Planning",
       "summary": "Stride-03 rounds infantry corners and eases turns. In a controlled drill a quarter-turn took 0.38 seconds for a rifleman and 0.42 for a machine gunner, up from 0.16 for both. All 20 test groups passed. Crowded routes still need playtesting."
     },
