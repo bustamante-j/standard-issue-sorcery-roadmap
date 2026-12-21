@@ -189,6 +189,12 @@
       "date": "2026-12-21",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "Stride-02 smooths walking, jogging and sprinting across grid cells, with rolling foot contact. The combined Windows preview includes the rotating model catalog with studio and in-game views. All 20 test groups and the exported launch passed. Movement in crowds and turns still needs playtesting."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "R01–R08 preview adds automatic sprints, load and stamina, a revised Exercise Kestrel, 8–14 round bursts, stronger suppression and timed audio and visual effects. All 19 test groups and Windows launch passed. Direct pushes were costlier. Occasional long frames and live balance remain under review."
     },
     {
