@@ -189,6 +189,12 @@
       "date": "2026-12-21",
       "version": "V0.01 preview",
       "increment": "Planning",
+      "summary": "R01–R08 preview adds automatic sprints, load and stamina, a revised Exercise Kestrel, 8–14 round bursts, stronger suppression and timed audio and visual effects. All 19 test groups and Windows launch passed. Direct pushes were costlier. Occasional long frames and live balance remain under review."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
+      "increment": "Planning",
       "summary": "MG01–MG03 Exercise preview adds a Kestrel machine gunner alongside the existing medic. Stationary bursts suppress nearby exposed opponents. Old squads retain their weapons. All 18 test groups and Windows launch passed. Direct pushes cost more casualties in practice. Balance and visual review remain open."
     },
     {
