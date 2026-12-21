@@ -188,6 +188,12 @@
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
+      "increment": "P6.C13-C15",
+      "summary": "Two armies can hold separate positions, follow independent routes and scout separately. Falcon joins a dedicated practice squad with revolvers, saber and manually activated powers. Checks covered older army saves, transfers, banner switching, spell interruption, tactical restore and Windows launch. Initial balance drills informed a 10 HP exercise setting. Campaign recruitment of Falcon and director balance review remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
       "increment": "P6.C10-C12",
       "summary": "Army marches now use 12 points per turn on fixed island routes. Preview a trip, advance one point or march to the marked stop. Scout and attack with troops at the objective. Checks covered a saved two-turn mine journey, camp capture through the report, withdrawal, movement limits, remote deployment rejection and Windows launch. One army only. Free movement off roads, a second army and playable Falcon remain pending."
     },
