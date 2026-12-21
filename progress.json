@@ -188,6 +188,12 @@
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
+      "increment": "P6.C07-C09",
+      "summary": "Captured sites now offer local support buildings and garrisons. Form and rename one stationary army, assign soldiers and see the current officer and headcount on the island. Checks covered paused training on loss and recapture, local treatment, roster saves, command succession and banner layout at three sizes. The Windows build launched successfully. Marker playtesting, marches and playable Falcon remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "V0.01 preview",
       "increment": "P6.C03-C06",
       "summary": "Campaign now opens on the island. Select Outpost 17 to manage nine building slots, recruit soldiers, inspect the garrison and access services. End turn resolves work and income. Checks covered three window sizes, an older save conversion and a camp assault through the return report. The Windows build passed launch testing. Director review, remote construction, army movement and playable Falcon remain pending."
     },
