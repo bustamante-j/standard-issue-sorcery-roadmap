@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "milestones": {
     "P0": {
       "tasks": [
@@ -185,6 +185,12 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "version": "V0.01 preview",
+      "increment": "P6.FA01",
+      "summary": "Falcon now glides between battle updates. A controlled 60 FPS crossing showed movement on all 60 frames instead of 10. Checks covered 30, 60 and 144 FPS, pause, stopping, double-speed turns and combat input. Turn style, banking and director motion review remain open."
+    },
     {
       "date": "2026-12-21",
       "version": "V0.01 preview",
