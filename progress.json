@@ -188,6 +188,12 @@
     {
       "date": "2026-12-22",
       "version": "V0.01 preview",
+      "increment": "P9.CL01-CL06",
+      "summary": "Simplified the private Windows launch and grouped documentation by purpose. Repeat exports, installed and extracted launches, rollback, campaign save and reload, and Falcon exercise checks passed. Older builds were archived. No gameplay changes or public game download."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "V0.01 preview",
       "increment": "P6.FA06-FA12",
       "summary": "Falcon now alternates revolver recoil, reloads in stages and uses three saber strikes. Spell preparation, wounds, collapse and recovery have distinct poses. His campaign figure hovers and glides on marches. Checks covered paused spell restoration, combat input, campaign travel and return. All 20 seeded drill outcomes matched the earlier build. Surprise muzzle flashes can still follow the damage event. Director motion review remains open."
     },
