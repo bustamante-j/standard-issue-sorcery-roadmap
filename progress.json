@@ -188,6 +188,12 @@
     {
       "date": "2026-12-22",
       "version": "V0.01 preview",
+      "increment": "P6.FA06-FA12",
+      "summary": "Falcon now alternates revolver recoil, reloads in stages and uses three saber strikes. Spell preparation, wounds, collapse and recovery have distinct poses. His campaign figure hovers and glides on marches. Checks covered paused spell restoration, combat input, campaign travel and return. All 20 seeded drill outcomes matched the earlier build. Surprise muzzle flashes can still follow the damage event. Director motion review remains open."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "V0.01 preview",
       "increment": "P6.FA02-FA05",
       "summary": "Falcon eases into turns, banks, looks toward visible threats and scans when quiet. His cloak trails and settles. He holsters his weapons after three quiet seconds, frees his casting hand and draws again after a spell. Checks covered pivot and cloth response at 30, 60 and 144 FPS, interrupted casts, surprise draws, weapon grips and live battle input. A surprise muzzle flash can follow the combat event while the gun clears its holster. Director motion review remains open."
     },
