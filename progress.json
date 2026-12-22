@@ -188,6 +188,12 @@
     {
       "date": "2026-12-22",
       "version": "V0.01 preview",
+      "increment": "P6.FA02-FA05",
+      "summary": "Falcon eases into turns, banks, looks toward visible threats and scans when quiet. His cloak trails and settles. He holsters his weapons after three quiet seconds, frees his casting hand and draws again after a spell. Checks covered pivot and cloth response at 30, 60 and 144 FPS, interrupted casts, surprise draws, weapon grips and live battle input. A surprise muzzle flash can follow the combat event while the gun clears its holster. Director motion review remains open."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "V0.01 preview",
       "increment": "P6.FA01",
       "summary": "Falcon now glides between battle updates. A controlled 60 FPS crossing showed movement on all 60 frames instead of 10. Checks covered 30, 60 and 144 FPS, pause, stopping, double-speed turns and combat input. Turn style, banking and director motion review remain open."
     },
