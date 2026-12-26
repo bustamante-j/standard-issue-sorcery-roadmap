@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-22",
+  "updated": "2026-12-26",
   "milestones": {
     "P0": {
       "tasks": [
@@ -51,7 +51,7 @@
         "2": "Objective, withdrawal and repeated restart checks passed."
       },
       "limitations": [
-        "Flat exercise area only. Crowded routes may need a new order."
+        "Fully blocked routes can still require a new destination. Large-battle frame pacing and readability during play need review."
       ]
     },
     "P3": {
@@ -185,6 +185,18 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "version": "V0.01 preview",
+      "increment": "P2.BF02",
+      "summary": "Infantry yield and reroute around vehicles. Four narrow-street drills passed with parked and moving tanks in both directions. Stop and Retreat interrupted waits. Director playtest pending."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "V0.01 preview",
+      "increment": "P2.BF01",
+      "summary": "Selected soldiers explain pauses and leader objections during orders. Checks covered a blocked route, covering a partner and repeating a disputed order. Director playtest pending."
+    },
     {
       "date": "2026-12-22",
       "version": "V0.01 preview",
