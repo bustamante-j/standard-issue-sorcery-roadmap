@@ -51,7 +51,8 @@
         "2": "Objective, withdrawal and repeated restart checks passed."
       },
       "limitations": [
-        "Fully blocked routes can still require a new destination. Large-battle frame pacing and readability during play need review."
+        "Fully blocked routes can still require a new destination. Large-battle frame pacing and readability during play need review.",
+        "Smoke needs a free bearer with stock and recent contact. A casualty can remain exposed if no safe route opens."
       ]
     },
     "P3": {
@@ -185,6 +186,18 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "version": "V0.01 preview",
+      "increment": "P2.BF04",
+      "summary": "Squads can screen an exposed rescue with smoke and guard the pickup. Drills checked one smoke spent, no smoke available, unsafe approaches, medic takeover, interrupted orders and a casualty dying during treatment. Director playtest pending."
+    },
+    {
+      "date": "2026-12-26",
+      "version": "V0.01 preview",
+      "increment": "P2.BF03",
+      "summary": "Pairs hand off covering duty when a rifle is unavailable and keep moving without a usable shot. Live-target, reload, lost-target, cancellation and fallen-partner checks passed. Director playtest pending."
+    },
     {
       "date": "2026-12-26",
       "version": "V0.01 preview",
