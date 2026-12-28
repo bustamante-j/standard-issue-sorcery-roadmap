@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "milestones": {
     "P0": {
       "tasks": [
@@ -186,6 +186,36 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "version": "V0.01 preview",
+      "increment": "P2.Zubr",
+      "summary": "Added the Zubr tank, riders, ramming encounters and a crossroads exercise. The Windows launch check passed. The Keiler overhaul remains in development."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "V0.01 preview",
+      "increment": "P2.BF07a",
+      "summary": "Infantry can escort friendly tanks and walkers, watch their flanks and ride on the tank. Further machine balance work remains open."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "V0.01 preview",
+      "increment": "P2.CloseCombat",
+      "summary": "Added hand-to-hand combat, Charge, weather reactions and a village exercise. Battle controls now include formation drawing and unit cards."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "V0.01 preview",
+      "increment": "P2.Molot",
+      "summary": "Added the Molot walker and its infantry team, tank hunters and a dedicated exercise."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "V0.01 preview",
+      "increment": "P2.BF05-BF06",
+      "summary": "Added building entry signals, grenade warnings and visible reactions to danger and loss. Door and personality checks passed. Small gestures still need playtesting at battle zoom."
+    },
     {
       "date": "2026-12-26",
       "version": "V0.01 preview",
