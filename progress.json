@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "milestones": {
     "P0": {
       "tasks": [
@@ -186,6 +186,18 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "version": "V0.01 preview",
+      "increment": "P2.UI10",
+      "summary": "Battle setup, placement, pause and after-action screens now share the field console styling. The report scrolls through the full casualty list. Checked setup focus, placement, cancellation and blocked clicks behind the report. Visual review and Windows export remain pending."
+    },
+    {
+      "date": "2026-12-31",
+      "version": "V0.01 preview",
+      "increment": "P2.UI09",
+      "summary": "Both battlefield maps now support drag-to-pan and show the camera outline. Visible and last-known contacts have distinct markers. Checked map corners, fog, contact history and labels in a crowd. Reviewed zoom, smoke and the bridge at night."
+    },
     {
       "date": "2026-12-30",
       "version": "V0.01 preview",
