@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "V0.01",
   "phase": "Prototype complete",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "milestones": {
     "P0": {
       "tasks": [
@@ -186,6 +186,18 @@
     "Windows x64 prototype. Campaign rehearsals used automated input."
   ],
   "changelog": [
+    {
+      "date": "2026-12-30",
+      "version": "V0.01 preview",
+      "increment": "P2.UI04",
+      "summary": "Battle cards now use front portraits and quieter brass frames. Verified portrait reuse in four exercises at 720p and 1440p. Visual review is pending. Crowded cards and the selected unit strip are still awaiting their layout pass."
+    },
+    {
+      "date": "2026-12-30",
+      "version": "V0.01 preview",
+      "increment": "P2.UI03",
+      "summary": "Captured 93 friendly portraits including helmet variants, the ruler and machines. The second render matched the first. Checked squad leader changes and vehicle portraits."
+    },
     {
       "date": "2026-12-29",
       "version": "V0.01 preview",
