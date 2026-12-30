@@ -189,6 +189,18 @@
     {
       "date": "2026-12-30",
       "version": "V0.01 preview",
+      "increment": "P2.UI08",
+      "summary": "Battle objectives and guidance now share the top of the screen. Restart and Withdraw ask for confirmation. Checked paused orders, double speed, fuel updates, cancellation and a full exercise withdrawal. Header placement review and Windows export are pending."
+    },
+    {
+      "date": "2026-12-30",
+      "version": "V0.01 preview",
+      "increment": "P2.UI07",
+      "summary": "Order buttons and the hold menu now show keyboard focus, targeting and unavailable reasons. Mixed groups can page through special orders. Verified single dispatch for buttons and shortcuts, and checked targeting, cancellation and menu bounds. Hands-on review remains open."
+    },
+    {
+      "date": "2026-12-30",
+      "version": "V0.01 preview",
       "increment": "P2.UI06",
       "summary": "The selected unit strip now shows a condition gauge, resource counts and current activity. Checked damaged tanks, dismounted drivers, downed medics, mixed selection and Falcon. Visual review and Windows export remain pending."
     },
