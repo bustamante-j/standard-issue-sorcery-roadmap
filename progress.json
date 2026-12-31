@@ -189,6 +189,18 @@
     {
       "date": "2026-12-31",
       "version": "V0.01 preview",
+      "increment": "P2.UI12",
+      "summary": "The field manual now illustrates squad cards, the map and orders. Rehearsed seven exercises, a rescue and a bridge encounter. Ten restarts kept the same portrait, icon and card counts. Windows integration and director review are pending."
+    },
+    {
+      "date": "2026-12-31",
+      "version": "V0.01 preview",
+      "increment": "P2.UI11",
+      "summary": "Improved warning contrast and kept selected cards visible on resize. Order labels can switch to icons for the session. Checked nine window sizes and three picture qualities. Draw calls rose and an 80-person slowdown varied on retest. Further profiling remains open."
+    },
+    {
+      "date": "2026-12-31",
+      "version": "V0.01 preview",
       "increment": "P2.UI10",
       "summary": "Battle setup, placement, pause and after-action screens now share the field console styling. The report scrolls through the full casualty list. Checked setup focus, placement, cancellation and blocked clicks behind the report. Visual review and Windows export remain pending."
     },
